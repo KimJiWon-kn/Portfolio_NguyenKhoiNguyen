@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Digital Portfolio - Nguyễn Khôi Nguyên</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .navbar {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.9);
+            transition: background 0.3s;
+        }
+        body.dark .navbar {
+            background: rgba(15,23,42,0.9);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e293b;
+            transition: 0.2s;
+        }
+        body.dark .nav-links a {
+            color: #cbd5e1;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #2563eb;
+        }
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .hero {
+            padding: 60px 0 40px;
+            background: linear-gradient(120deg, #eef2ff, #ffffff);
+            transition: background 0.3s;
+        }
+        body.dark .hero {
+            background: linear-gradient(120deg, #1e293b, #0f172a);
+        }
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .hero-text {
+            flex: 2;
+        }
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e293b, #2563eb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-avatar {
+            width: 260px;
+            max-width: 100%;
+            border-radius: 28px;
+            border: 6px solid white;
+            box-shadow: 0 20px 40px rgba(37,99,235,0.18);
+            object-fit: cover;
+        }
+        body.dark .hero-avatar {
+            border-color: #1e293b;
+        }
+        body.dark .hero-text h1 {
+            background: linear-gradient(135deg, #e2e8f0, #60a5fa);
+            -webkit-background-clip: text;
+        }
+        .badge {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        body.dark .badge {
+            background: #2563eb20;
+            color: #93c5fd;
+        }
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-top: 32px;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 48px 0 24px;
+            border-left: 6px solid #2563eb;
+            padding-left: 20px;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 28px;
+            margin: 40px 0;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            transition: all 0.25s ease;
+            border: 1px solid #e2e8f0;
+        }
+        body.dark .card {
+            background: #1e293b;
+            border-color: #334155;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card ol, .card ul {
+            margin: 12px 0 12px 24px;
+        }
+        .card li {
+            margin: 6px 0;
+        }
+        .btn-pdf {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 16px;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .btn-pdf:hover {
+            background: #1d4ed8;
+            transform: scale(1.02);
+        }
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 32px 0;
+            margin-top: 64px;
+        }
+        @media (max-width: 768px) {
+            .nav-links { gap: 16px; }
+            .hero-text h1 { font-size: 2rem; }
+            .project-grid { grid-template-columns: 1fr; }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="nav-container">
+        <div class="logo">🌟 Nguyễn Khôi Nguyên</div>
+        <div class="nav-links">
+            <a href="#" class="active" data-page="home">Trang chủ</a>
+            <a href="#" data-page="projects">Dự án</a>
+            <a href="#" data-page="summary">Tổng kết</a>
+            <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+        </div>
+    </div>
+</div>
+
+<main id="app">
+    <!-- Trang chủ -->
+    <div id="home-page">
+        <div class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <div class="badge">📘 Nhập môn Công nghệ số & Trí tuệ nhân tạo</div>
+                    <h1>Xin chào, tôi là <br>Nguyễn Khôi Nguyên</h1>
+                    <p style="font-size: 1.2rem; margin: 20px 0;">Sinh viên <strong>Khoa học và Kỹ thuật máy tính</strong> (MSSV: 25112255), định hướng <strong>Kỹ sư phần mềm</strong>. Đam mê AI & chuyển đổi số.</p>
+                    <div class="hero-stats">
+                        <div><strong>🎯 Mục tiêu học tập</strong><br>Trở thành kỹ sư phần mềm chuyên sâu về ứng dụng AI, tạo sản phẩm có tác động tích cực.</div>
+                        <div><strong>🌐 Mục tiêu Portfolio</strong><br>Lưu trữ và minh chứng năng lực số, phục vụ học tập, nghiên cứu và cơ hội nghề nghiệp.</div>
+                    </div>
+                </div>
+                <div style="flex:1; text-align:center;">
+                    <img src="avatar.jpg" alt="Avatar Nguyễn Khôi Nguyên" class="hero-avatar">
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="section-title">📌 Các kỹ năng đạt được</div>
+            <div class="project-grid">
+                <div class="card reveal"><i class="fas fa-folder-tree"></i> <h3>Quản lý tệp & thư mục</h3><p>Cấu trúc khoa học, quy tắc đặt tên chuẩn.</p></div>
+                <div class="card reveal"><i class="fas fa-search"></i> <h3>Tìm kiếm học thuật</h3><p>Toán tử nâng cao, đánh giá nguồn tin.</p></div>
+                <div class="card reveal"><i class="fas fa-robot"></i> <h3>Prompt Engineering</h3><p>Kỹ thuật viết prompt hiệu quả.</p></div>
+                <div class="card reveal"><i class="fas fa-users"></i> <h3>Hợp tác trực tuyến</h3><p>Trello, Google Drive, Discord.</p></div>
+                <div class="card reveal"><i class="fas fa-pen-fancy"></i> <h3>Sáng tạo nội dung AI</h3><p>Gemini, Nano Banana, Canva AI.</p></div>
+                <div class="card reveal"><i class="fas fa-shield-alt"></i> <h3>AI có trách nhiệm</h3><p>Nguyên tắc đạo đức & liêm chính.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trang dự án với tóm tắt chi tiết từng bước -->
+    <div id="projects-page" style="display: none;">
+        <div class="container">
+            <div class="section-title">📁 BÀI TẬP THÀNH PHẦN (KÈM SẢN PHẨM PDF)</div>
+            
+            <!-- Bài 1: chi tiết từng bước -->
+            <div class="card reveal" style="margin-bottom: 32px;">
+                <h3><i class="fas fa-folder-open"></i> Bài 1 – Quản lý tệp và thư mục</h3>
+                <p><strong>Quá trình thực hiện chi tiết:</strong></p>
+                <ol>
+                    <li>Mở File Explorer bằng tổ hợp phím <kbd>Windows + E</kbd>.</li>
+                    <li>Truy cập vào ổ đĩa dữ liệu hoặc thư mục <code>Documents</code>.</li>
+                    <li>Tạo thư mục gốc mới với tên <code>ThucHanh_NguyenKhoiNguyen</code>.</li>
+                    <li>Di chuyển vào bên trong thư mục vừa tạo.</li>
+                    <li>Bấm chuột phải → New → Text Document, đặt tên <code>GhiChu.txt</code>.</li>
+                    <li>Đổi tên tệp thành <code>GhiChuQuanTrong.txt</code>.</li>
+                    <li>Tạo thư mục con <code>TaiLieu</code> bên trong thư mục gốc.</li>
+                    <li>Sao chép tệp <code>GhiChuQuanTrong.txt</code> vào thư mục <code>TaiLieu</code> (Copy & Paste).</li>
+                    <li>Tạo tệp <code>DiChuyen.txt</code> ở thư mục gốc, sau đó cắt (Cut) và dán (Paste) vào thư mục <code>TaiLieu</code>.</li>
+                    <li>Xóa tệp <code>GhiChuQuanTrong.txt</code> trong thư mục <code>TaiLieu</code> (đưa vào Recycle Bin).</li>
+                    <li>Chọn tệp <code>DiChuyen.txt</code> và nhấn <kbd>Shift + Delete</kbd> để xóa vĩnh viễn.</li>
+                    <li>Mở Recycle Bin, khôi phục lại tệp <code>GhiChuQuanTrong.txt</code> về vị trí ban đầu.</li>
+                </ol>
+                <a href="bai1.pdf.pdf.pdf" class="btn-pdf" target="_blank"><i class="fas fa-file-pdf"></i> 📄 Xem file sản phẩm Bài 1</a>
+            </div>
+            
+            <!-- Bài 2: chi tiết từng bước tra cứu, đánh giá -->
+            <div class="card reveal" style="margin-bottom: 32px;">
+                <h3><i class="fas fa-database"></i> Bài 2 – Tìm kiếm & đánh giá thông tin học thuật</h3>
+                <p><strong>Quá trình thực hiện chi tiết:</strong></p>
+                <ol>
+                    <li>Xác định chủ đề: "Tác động của AI đến giáo dục đại học – tiếp cận từ kiến trúc hệ thống, thuật toán và khai phá dữ liệu".</li>
+                    <li>Lựa chọn cơ sở dữ liệu học thuật: IEEE Xplore, SpringerLink, Google Scholar, ACM Digital.</li>
+                    <li>Sử dụng toán tử nâng cao: <code>site:edu.vn filetype:pdf "trí tuệ nhân tạo" AND after:2023</code>, <code>intitle:"học máy"</code>.</li>
+                    <li>Thu thập 15 tài liệu đa dạng (bài báo, sách, báo cáo).</li>
+                    <li>Xây dựng bảng đánh giá độ tin cậy theo 5 tiêu chí: uy tín tác giả, cơ quan xuất bản, phương pháp nghiên cứu, trích dẫn, tính cập nhật.</li>
+                    <li>Phân tích ưu & nhược điểm của từng nguồn tài liệu.</li>
+                    <li>Tổng kết và lập danh mục tham khảo chuẩn Harvard.</li>
+                </ol>
+                <a href="bai2.pdf" class="btn-pdf" target="_blank"><i class="fas fa-file-pdf"></i> 📄 Xem file sản phẩm Bài 2</a>
+            </div>
+            
+            <!-- Bài 3: prompt chi tiết -->
+            <div class="card reveal" style="margin-bottom: 32px;">
+                <h3><i class="fas fa-comment-dots"></i> Bài 3 – Viết Prompt hiệu quả</h3>
+                <p><strong>Quá trình thực hiện chi tiết:</strong></p>
+                <ol>
+                    <li><strong>Tác vụ 1 – Tóm tắt văn bản:</strong> Chọn một bài viết dài về kinh tế số Việt Nam.</li>
+                    <li>Viết prompt cơ bản: "Tóm tắt đoạn văn này cho tôi". → Nhận được kết quả chung chung.</li>
+                    <li>Viết prompt cải tiến: "Tóm tắt dưới dạng 5 gạch đầu dòng, tập trung vào thách thức của kinh tế số". → Kết quả có cấu trúc rõ ràng.</li>
+                    <li><strong>Tác vụ 2 – Giải thích khái niệm "Thuyết hành vi":</strong> Prompt cơ bản: "Thuyết hành vi là gì?".</li>
+                    <li>Prompt nâng cao (Persona + Analogy): "Đóng vai giáo sư, giải thích bằng phép ẩn dụ huấn luyện thú cưng, phân tích khen thưởng – kỷ luật". → Giải thích sinh động, dễ nhớ.</li>
+                    <li><strong>Tác vụ 3 – Tạo câu hỏi ôn tập:</strong> Prompt cơ bản: "Tạo 5 câu hỏi trắc nghiệm về quy phạm pháp luật".</li>
+                    <li>Prompt nâng cao (Few‑shot): Đưa mẫu định dạng <code>[Tình huống → Câu hỏi → 4 đáp án → Đáp án + giải thích]</code>. Kết quả: 5 câu hỏi tình huống thực tế, chất lượng cao.</li>
+                    <li>Rút ra bộ nguyên tắc R‑CO‑SI (Role, Context, Objectives, Style, Iteration).</li>
+                </ol>
+                <a href="bai3.pdf.pdf.pdf" class="btn-pdf" target="_blank"><i class="fas fa-file-pdf"></i> 📄 Xem file sản phẩm Bài 3</a>
+            </div>
+            
+            <!-- Bài 4: hợp tác trực tuyến -->
+            <div class="card reveal" style="margin-bottom: 32px;">
+                <h3><i class="fas fa-people-arrows"></i> Bài 4 – Hợp tác trực tuyến</h3>
+                <p><strong>Quá trình thực hiện chi tiết (vai trò trưởng nhóm):</strong></p>
+                <ol>
+                    <li><strong>Lập kế hoạch:</strong> Sử dụng <strong>Trello</strong> tạo board "Dream Coffee", chia cột: To do, In progress, Review, Done.</li>
+                    <li>Phân công nhiệm vụ cho từng thành viên, gán thẻ và deadline.</li>
+                    <li><strong>Quản lý tài liệu:</strong> Sử dụng <strong>Google Docs</strong> để soạn thảo nội dung chung, theo dõi lịch sử chỉnh sửa.</li>
+                    <li><strong>Giao tiếp:</strong> Tạo kênh riêng trên <strong>Discord</strong> để trao đổi thông tin, chia sẻ file và họp nhóm định kỳ.</li>
+                    <li>Theo dõi tiến độ qua Trello, tổng hợp báo cáo hàng tuần.</li>
+                    <li>Giải quyết vấn đề: ghim thông báo quan trọng, nhắc nhở cá nhân, đảm bảo đồng bộ phiên bản tài liệu.</li>
+                    <li>Hoàn thiện sản phẩm cuối cùng và nộp đúng hạn.</li>
+                </ol>
+                <a href="bai4.pdf" class="btn-pdf" target="_blank"><i class="fas fa-file-pdf"></i> 📄 Xem file sản phẩm Bài 4</a>
+            </div>
+            
+            <!-- Bài 5: sáng tạo nội dung với AI -->
+            <div class="card reveal" style="margin-bottom: 32px;">
+                <h3><i class="fas fa-paintbrush"></i> Bài 5 – Sáng tạo nội dung số với AI</h3>
+                <p><strong>Quá trình thực hiện chi tiết (bài thuyết trình "Ứng dụng AI trong giáo dục"):</strong></p>
+                <ol>
+                    <li><strong>Giai đoạn 1 – Xây dựng nội dung:</strong> Sử dụng Google Gemini với prompt: "Đóng vai chuyên gia, lập dàn ý 7 slide, mỗi slide có tiêu đề và 3 ý chính".</li>
+                    <li>Kiểm tra tính xác thực: đối chiếu số liệu AI với báo cáo chính thức (Bộ GD&ĐT, UNESCO), thay thế các thông tin bị "ảo".</li>
+                    <li><strong>Giai đoạn 2 – Tạo hình ảnh:</strong> Dùng Nano Banana Pro, prompt: "Minh họa phẳng lớp học với hologram AI, phong cách tối giản, nền trắng, không chữ".</li>
+                    <li>Chỉnh sửa câu lệnh nhiều lần để loại bỏ chi tiết thừa, đảm bảo ảnh sạch sẽ.</li>
+                    <li><strong>Giai đoạn 3 – Thiết kế slide:</strong> Dùng Canva AI (Magic Design) để dàn trang, sau đó tự tay căn chỉnh bố cục, font chữ, màu sắc, hiệu ứng.</li>
+                    <li>Tổng hợp sản phẩm: file PDF thuyết trình kèm hình ảnh độc quyền.</li>
+                </ol>
+                <a href="bai5.pdf.pdf.pdf" class="btn-pdf" target="_blank"><i class="fas fa-file-pdf"></i> 📄 Xem file sản phẩm Bài 5</a>
+            </div>
+            
+            <!-- Bài 6: AI có trách nhiệm -->
+            <div class="card reveal" style="margin-bottom: 32px;">
+                <h3><i class="fas fa-gavel"></i> Bài 6 – Sử dụng AI có trách nhiệm</h3>
+                <p><strong>Quá trình thực hiện chi tiết:</strong></p>
+                <ol>
+                    <li>Nghiên cứu chính sách về AI của Đại học Quốc gia Hà Nội (VNU): khuyến khích ứng dụng nhưng đề cao tính chính trực học thuật.</li>
+                    <li>So sánh với chính sách của các đại học quốc tế (Harvard, Stanford).</li>
+                    <li>Thực hành viết bài luận với sự hỗ trợ của AI (chủ đề "Biến đổi khí hậu và nông nghiệp Việt Nam").</li>
+                    <li>Ghi lại các prompt đã dùng (lập dàn ý, tìm số liệu).</li>
+                    <li>Phân tích ranh giới "hỗ trợ" và "gian lận", vấn đề sở hữu trí tuệ.</li>
+                    <li>Xây dựng bộ <strong>5 nguyên tắc vàng</strong> sử dụng AI có trách nhiệm:
+                        <ul>
+                            <li>Trung thực – khai báo khi có sự hỗ trợ của AI.</li>
+                            <li>Kiểm chứng – đối chiếu thông tin với nguồn chính thống.</li>
+                            <li>Sáng tạo là gốc – AI chỉ là trợ lý.</li>
+                            <li>Bảo mật – không đưa dữ liệu nhạy cảm lên AI công cộng.</li>
+                            <li>Cập nhật – liên tục học kỹ thuật prompt và chính sách mới.</li>
+                        </ul>
+                    </li>
+                    <li>Thiết kế infographic truyền thông với 5 bước tương ứng, sử dụng màu xanh đặc trưng của VNU.</li>
+                </ol>
+                <a href="bai6.pdf.pdf.pdf" class="btn-pdf" target="_blank"><i class="fas fa-file-pdf"></i> 📄 Xem file sản phẩm Bài 6</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trang Tổng kết -->
+    <div id="summary-page" style="display: none;">
+        <div class="container">
+            <div class="section-title">📝 Tổng kết & Trải nghiệm</div>
+            <div class="card reveal">
+                <h3>🌟 Những kiến thức quan trọng đã học</h3>
+                <p>- Quản lý tệp tin chuyên nghiệp, quy tắc đặt tên khoa học.<br>
+                - Kỹ năng tìm kiếm học thuật nâng cao, đánh giá độ tin cậy của nguồn.<br>
+                - Thành thạo kỹ thuật viết prompt (R-CO-SI: Role, Context, Objectives, Style, Iteration).<br>
+                - Làm việc nhóm trực tuyến hiệu quả với Trello, Google Docs, Discord.<br>
+                - Sử dụng AI tạo sinh đạo đức, minh bạch, đảm bảo liêm chính học thuật.</p>
+                <h3>🎯 Thách thức & bài học</h3>
+                <p>Khó khăn lớn nhất là kiểm chứng thông tin do AI tạo ra (ảo giác số liệu). Giải pháp: luôn đối chiếu với nguồn chính thống. Portfolio giúp tôi hệ thống hóa năng lực số – lợi thế lớn cho tương lai.</p>
+                <h3>💡 Hướng phát triển tương lai</h3>
+                <p>Tiếp tục bổ sung các dự án phần mềm thực tế, tích hợp blog về AI và chuyển đổi số, sử dụng domain riêng để xây dựng thương hiệu cá nhân.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>📧 Email: nguyenkhoinguyen401@gmail.com | 📚 MSSV: 25112255 | 🎓 Nhập môn Công nghệ số & Trí tuệ nhân tạo</p>
+        <p style="margin-top: 12px;">&copy; 2025 Nguyễn Khôi Nguyên - Portfolio đảm bảo liêm chính học thuật.</p>
+    </div>
+</footer>
+
+<script>
+    // Chuyển trang
+    const pages = {
+        home: document.getElementById('home-page'),
+        projects: document.getElementById('projects-page'),
+        summary: document.getElementById('summary-page')
+    };
+    function showPage(pageId) {
+        Object.keys(pages).forEach(key => {
+            pages[key].style.display = 'none';
+        });
+        pages[pageId].style.display = 'block';
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.classList.remove('active');
+            if(link.getAttribute('data-page') === pageId) link.classList.add('active');
+        });
+    }
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const page = link.getAttribute('data-page');
+            if(page === 'home') showPage('home');
+            else if(page === 'projects') showPage('projects');
+            else if(page === 'summary') showPage('summary');
+        });
+    });
+    showPage('home');
+
+    // Dark mode
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    if(localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+    themeToggle.addEventListener('click', () => {
+        body.classList.toggle('dark');
+        if(body.classList.contains('dark')) {
+            localStorage.setItem('theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            localStorage.setItem('theme', 'light');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    function reveal() {
+        for(let i = 0; i < reveals.length; i++) {
+            let windowHeight = window.innerHeight;
+            let revealTop = reveals[i].getBoundingClientRect().top;
+            let revealPoint = 100;
+            if(revealTop < windowHeight - revealPoint) {
+                reveals[i].classList.add('active');
+            }
+        }
+    }
+    window.addEventListener('scroll', reveal);
+    reveal();
+</script>
+</body>
+</html>
